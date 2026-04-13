@@ -38,7 +38,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'plan'
-        environmentServiceNameAzureRM: 'SSH'
+        environmentServiceNameAzureRM: 'ssh-epicbook'
 
     # Terraform Apply
     - task: TerraformTaskV4@4
@@ -46,4 +46,4 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'apply'
-        environmentServiceNameAzureRM: 'SSH'
+        environmentServiceNameAzureRM: 'ssh-epicbook'
