@@ -20,3 +20,6 @@ variable "mysql_username"{
 variable "mysql_password" {
     type = string
 }
+variable "ssh_public_key" {
+    type = string
+}
