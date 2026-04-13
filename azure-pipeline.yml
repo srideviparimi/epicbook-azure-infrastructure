@@ -16,9 +16,9 @@ stages:
     steps:
 
     # Install Terraform
-    - task: TerraformInstaller@1
-      inputs:
-        terraformVersion: $(terraformVersion)
+    # - task: TerraformInstaller@1
+    #   inputs:
+    #     terraformVersion: $(terraformVersion)
 
     # Terraform Init
     - task: TerraformTaskV4@4
