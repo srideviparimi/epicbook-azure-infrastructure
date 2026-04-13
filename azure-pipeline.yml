@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  name: 'pipeline-agent'
+  name: 'epicbook'
 
 variables:
   terraformVersion: '1.5.7'
