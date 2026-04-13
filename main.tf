@@ -53,7 +53,7 @@ resource "azurerm_network_security_group" "web-nsg" {
     protocol                   = "Tcp"
     source_port_range          = "*"
     destination_port_range     = "22"
-    source_address_prefix      = "116.240.32.146"
+    source_address_prefix      = "*"
     destination_address_prefix = "*"
     }
    security_rule {
@@ -81,7 +81,7 @@ resource "azurerm_network_security_group" "app-nsg" {
     protocol                   = "Tcp"
     source_port_range          = "*"
     destination_port_range     = "22"
-    source_address_prefix      = "116.240.32.146/32"
+    source_address_prefix      = "*"
     destination_address_prefix = "*"
     }
    security_rule {
