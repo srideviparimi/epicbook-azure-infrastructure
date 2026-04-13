@@ -26,7 +26,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'ssh-epicbook'
+        backendServiceArm: 'azure-conn'
         backendAzureRmResourceGroupName: 'rg-epicbook'
         backendAzureRmStorageAccountName: 'backendstorage12'
         backendAzureRmContainerName: 'tfstate'
@@ -38,7 +38,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'plan'
-        environmentServiceNameAzureRM: 'ssh-epicbook'
+        environmentServiceNameAzureRM: 'azure-conn'
 
     # Terraform Apply
     - task: TerraformTaskV4@4
@@ -46,4 +46,4 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'apply'
-        environmentServiceNameAzureRM: 'ssh-epicbook'
+        environmentServiceNameAzureRM: 'azure-conn'
