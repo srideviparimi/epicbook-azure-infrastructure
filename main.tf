@@ -7,18 +7,18 @@
 resource "azurerm_virtual_network" "vnet" {
     name                = "epicbook-vnet"
     address_space       = ["10.0.0.0/16"]
-    location            = azurerm_resource_group.rg.location
-    resource_group_name = azurerm_resource_group.rg.name
+    location            = var.location
+    resource_group_name = var.resource_group_name
 }
 resource "azurerm_subnet" "web-subnet"{
     name                 = "web-subnet"
-    resource_group_name  = azurerm_resource_group.rg.name
+    resource_group_name  = var.resource_group_name
     virtual_network_name = azurerm_virtual_network.vnet.name
     address_prefixes     = ["10.0.1.0/24"]
 }
 resource "azurerm_subnet" "app-subnet" {
     name                 = "app-subnet"
-    resource_group_name  = azurerm_resource_group.rg.name
+    resource_group_name  = var.resource_group_name
     virtual_network_name = azurerm_virtual_network.vnet.name
     address_prefixes     = ["10.0.2.0/24"]
 }
@@ -26,16 +26,16 @@ resource "azurerm_subnet" "app-subnet" {
 # public IP
 resource "azurerm_public_ip" "web-pip" {
     name                = "web-pip"
-    location            = azurerm_resource_group.rg.location
-    resource_group_name = azurerm_resource_group.rg.name
+    location            = var.location
+    resource_group_name = var.resource_group_name
     allocation_method   = "Static"
     sku                 = "Standard"
 }
 
 resource "azurerm_public_ip" "app-pip" {
     name                = "app-pip"
-    location            = azurerm_resource_group.rg.location
-    resource_group_name = azurerm_resource_group.rg.name
+    location            = var.location
+    resource_group_name = var.resource_group_name
     allocation_method   = "Static"
     sku                 = "Standard"
 }
@@ -43,8 +43,8 @@ resource "azurerm_public_ip" "app-pip" {
 #NSG web
 resource "azurerm_network_security_group" "web-nsg" {
     name                = "web-nsg"
-    location            = azurerm_resource_group.rg.location
-    resource_group_name = azurerm_resource_group.rg.name
+    location            = var.location
+    resource_group_name = var.resource_group_name
    security_rule {
     name                       = "SSH"
     priority                   = 100
@@ -71,8 +71,8 @@ resource "azurerm_network_security_group" "web-nsg" {
 #NSG app
 resource "azurerm_network_security_group" "app-nsg" {
     name                = "app-nsg"
-    location            = azurerm_resource_group.rg.location
-    resource_group_name = azurerm_resource_group.rg.name
+    location            = var.location
+    resource_group_name = var.resource_group_name
    security_rule {
     name                       = "SSH"
     priority                   = 100
@@ -100,8 +100,8 @@ resource "azurerm_network_security_group" "app-nsg" {
 #NIC- web 
 resource "azurerm_network_interface" "web-nic" {
   name                = "web-nic"
-  location            = azurerm_resource_group.rg.location
-  resource_group_name = azurerm_resource_group.rg.name
+  location            = var.location
+  resource_group_name = var.resource_group_name
 
   ip_configuration {
     name                          = "internal"
@@ -114,8 +114,8 @@ resource "azurerm_network_interface" "web-nic" {
 #NIC app
 resource "azurerm_network_interface" "app-nic" {
     name                = "app-nic"
-    location            = azurerm_resource_group.rg.location
-    resource_group_name = azurerm_resource_group.rg.name
+    location            = var.location
+    resource_group_name = var.resource_group_name
     ip_configuration {
         name                          = "internal"
         subnet_id                     = azurerm_subnet.app-subnet.id
@@ -137,8 +137,8 @@ resource "azurerm_network_interface_security_group_association" "app" {
 #Azure SQL database for flexible server
 resource "azurerm_mysql_flexible_server" "mysql" {
   name                   = "epicbook-mysql1203"
-  resource_group_name    = azurerm_resource_group.rg.name
-  location               = azurerm_resource_group.rg.location
+  resource_group_name    = var.resource_group_name
+  location               = var.location
 
   administrator_login    = var.mysql_username
   administrator_password = var.mysql_password
@@ -154,14 +154,14 @@ resource "azurerm_mysql_flexible_server" "mysql" {
 
 resource "azurerm_mysql_flexible_database" "db" {
   name                = "epicbook"
-  resource_group_name = azurerm_resource_group.rg.name
+  resource_group_name = var.resource_group_name
   server_name         = azurerm_mysql_flexible_server.mysql.name
   charset             = "utf8"
   collation          = "utf8_unicode_ci"
 }
 resource "azurerm_mysql_flexible_server_firewall_rule" "allow_backend" {
   name                = "allow-backend"
-  resource_group_name = azurerm_resource_group.rg.name
+  resource_group_name = var.resource_group_name
   server_name         = azurerm_mysql_flexible_server.mysql.name
 
   start_ip_address = "10.0.2.0"
@@ -173,8 +173,8 @@ module "vm" {
   for_each            = toset(var.vm_roles)
   source              =  "./modules/vm"
   vm_name             = each.key
-  resource_group_name = azurerm_resource_group.rg.name
-  location            = azurerm_resource_group.rg.location
+  resource_group_name = var.resource_group_name
+  location            = var.location
   vm_size             = "Standard_D2s_v3"
   admin_username      = var.admin_username
   ssh_public_key      = var.ssh_public_key
