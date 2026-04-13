@@ -26,6 +26,11 @@ stages:
 
         terraform -version
       displayName: "Install Terraform"
+      
+    - task: DownloadSecureFile@1
+      name: tfvars
+      inputs:
+        secureFile: 'terraform.tfvars'
 
     # Terraform Init
     - task: TerraformTaskV4@4
@@ -46,6 +51,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         environmentServiceNameAzureRM: 'azure-conn'
+        commandOptions: '-var-file=$(tfvars.secureFilePath)'
 
     # Terraform Apply
     - task: TerraformTaskV4@4
@@ -54,3 +60,4 @@ stages:
         provider: 'azurerm'
         command: 'apply'
         environmentServiceNameAzureRM: 'azure-conn'
+        commandOptions: '-var-file=$(tfvars.secureFilePath)'
