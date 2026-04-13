@@ -15,10 +15,17 @@ stages:
     displayName: "Run Terraform"
     steps:
 
-    # Install Terraform
-    - task: TerraformInstaller@1
-      inputs:
-        terraformVersion: $(terraformVersion)
+    # Install Terraform + dependencies
+    - script: |
+        sudo apt-get update
+        sudo apt-get install -y curl unzip
+
+        curl -Lo terraform.zip https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip
+        unzip terraform.zip
+        sudo mv terraform /usr/local/bin/
+
+        terraform -version
+      displayName: "Install Terraform"
 
     # Terraform Init
     - task: TerraformTaskV4@4
