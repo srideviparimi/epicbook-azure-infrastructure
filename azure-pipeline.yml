@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  name: 'azure-static'
+  name: 'pipeline-agent'
 
 variables:
   terraformVersion: '1.5.7'
