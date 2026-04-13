@@ -177,6 +177,6 @@ module "vm" {
   location            = azurerm_resource_group.rg.location
   vm_size             = "Standard_D2s_v3"
   admin_username      = var.admin_username
-  ssh_public_key      = file("/home/parimi_sridevi/.ssh/id_ed25519.pub")
+  ssh_public_key      = var.ssh_public_key
   nic_id              = each.key == "web" ? azurerm_network_interface.web-nic.id :  azurerm_network_interface.app-nic.id
 }
